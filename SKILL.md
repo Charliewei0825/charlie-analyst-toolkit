@@ -1482,7 +1482,7 @@ Mode F 不限定输出格式（HTML/MD 都可），但限定以下固定信息�
 
 ### G.2 必做医学检索
 
-Mode G 必须调用 `patient-flow-creator` 与 `paper-search-pro`，医学文献检索不可跳过：
+Mode G 必须执行医学文献检索，不可跳过。若当前skill catalog中安装了`patient-flow-creator`与`paper-search-pro`，完整读取并使用；若某项未安装，仍按本仓库`references/mode-g-patient-flow.md`执行，并用当前可用的官方网页、PubMed/NCBI、OpenAlex或浏览工具完成检索，同时在证据日志中标明缺少的增强能力：
 
 - 美国优先：专业学会指南、NCCN公开可核验材料、ASH/AAD/ACR/AAAAI等相关学会、NCI、CDC、FDA及SEER；
 - 国际补充：ELN、EULAR、ERS、KDIGO等被美国实践广泛采用的共识；
@@ -1515,8 +1515,10 @@ Mode G 必须调用 `patient-flow-creator` 与 `paper-search-pro`，医学文献
 执行Mode G时，必须完整阅读并遵守：
 
 - `references/mode-g-patient-flow.md`
-- `/Users/charliewei/.agents/skills/patient-flow-creator/SKILL.md`
-- `/Users/charliewei/paper-search-pro/SKILL.md`
+- 当前skill catalog中的`patient-flow-creator`（如已安装）
+- 当前skill catalog中的`paper-search-pro`（如已安装）
+
+不得在跨设备说明中硬编码某台电脑的绝对路径。API key只从各设备自己的安全配置读取，绝不写入skill、任务文件夹或Git仓库。
 
 ### G.6 完成检查
 

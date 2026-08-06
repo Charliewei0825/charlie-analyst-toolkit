@@ -39,6 +39,8 @@ MD是事实底稿，PNG是构图参考。`evidence/`用于复核；PPTX仅在用
 
 执行闭环固定为：请求标准化 → 疾病原型路由 → 当前指南与医学文献检索 → evidence table → 纯临床医生流程 → 渗透率后置叠加 → 锁定MD → 直接生成PNG → 按需重建矢量PPTX → QA与归档。
 
+本文件与Mode G主说明构成可跨设备运行的自包含SOP。检测到`patient-flow-creator`或`paper-search-pro`时使用其下载、解析和多源检索能力；未检测到时使用当前环境可用的官方网页、PubMed/NCBI、OpenAlex和PDF工具完成同一证据流程。任何API key都只能来自设备本地安全配置，不能进入任务输出或Git仓库。
+
 ## 2. 医生决策主干
 
 ### 2.0 先做疾病原型路由

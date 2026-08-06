@@ -78,6 +78,8 @@ cp template-summary.md my-coverage-summary.md
 # "用 Mode G 做 XX 病 patient flow，并给我可编辑的矢量PPTX"
 ```
 
+Mode G的疾病原型路由、医生主流程、渗透率规则、MD/PNG/PPTX格式与QA已经完整包含在本仓库中。`patient-flow-creator`和`paper-search-pro`属于可选增强skill；未安装时仍可按仓库内SOP运行。各设备的PubMed/OpenAlex等API配置应保存在本机安全配置中，禁止提交到Git。
+
 ## 包里有什么
 
 | 文件 | 用途 |
