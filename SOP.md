@@ -1,11 +1,11 @@
 ---
 name: charlie-analyst-toolkit
-description: "Six-mode analyst research toolkit with academic literature search. Mode A (interview briefing): generate handheld question lists. Mode B (coverage summary): synthesize analyst coverage history into panoramic view. Mode C (research PPTX): build structured equity research slide decks in 7-section format matching a reference template's exact formatting. Mode D (single-report deep briefing): translate and restructure a single English sell-side PDF report into a comprehensive Chinese executive summary. Mode E (meeting minutes): transform raw interview transcripts into clean Chinese meeting minutes. Mode F (Charlie Encyclopedia): generate easy-to-read HTML learning reports for pharma/biotech interns covering companies, sectors, terminology, valuation, and financial statements. All modes optionally leverage paper-search-pro (OpenAlex/PubMed/Semantic Scholar) for precision academic literature retrieval."
+description: "Seven-mode analyst research toolkit. Mode G adds source-backed physician-decision patient flows with mandatory medical-literature search, a Markdown evidence framework, and a directly generated 16:9 PNG composition reference."
 ---
 
-# Charlie · 分析师工具包 SOP（六模式）
+# Charlie · 分析师工具包 SOP（七模式）
 
-> **本 skill 提供六种输出，启动时先确认用户要哪一种。**
+> **本 skill 提供七种输出，启动时先确认用户要哪一种。**
 
 ## 模式选择
 
@@ -14,12 +14,20 @@ description: "Six-mode analyst research toolkit with academic literature search.
 | **A · 访谈提纲** | 知识库目录（研报/纪要/模版 PDF）+ 访谈对象 + 覆盖标的 | 跟这个人开会时要问的问题清单 | Markdown 提纲 + PDF，三组件结构（背景→双语提问→缺口表） |
 | **B · 全覆盖观点汇总** | 某分析师对多家公司的长面板研报（每家 6-16 份不等） | 理解该分析师的全部覆盖观点——哪些 top pick、哪些观点变了、哪些超预期/低于预期、近期催化剂日历 | Markdown 全景文档 + PDF |
 | **C · 研报 PPTX** | 目标公司研报 PDF 文件夹 + 参考 PPTX 模版 | 一份结构化公司深度研报 slides，格式严格匹配参考模版 | 32-41 页 PPTX + Markdown 文字底稿 + 图片建议清单 |
+| **D · 单篇深度转述** | 单篇英文研报/论文 | 结构化中文深度转述 | Markdown + 可选 PDF |
+| **E · 会议纪要** | 逐字稿 + 参考纪要 | 按时间顺序的人工纪要 | 中文逐字稿 MD + Word |
+| **F · 猹狸百科** | 公司/赛道/术语/估值问题 | 面向医药intern的学习材料 | HTML + 可选 MD |
+| **G · Patient Flow** | 病种 + 地区（默认美国）+ 可选药物/Sample | 医生决策主干、指南分类、治疗换线与渗透率构图 | 独立文件夹：MD + 16:9 PNG + evidence/ |
 
 ### 怎么判断用哪个
 
 - 用户说 "帮我准备访谈问题"、"我要跟 XX 开会问什么"、"手持问题清单" → **模式 A**
 - 用户说 "帮我总结一下这个分析师的整体观点"、"他覆盖了哪些公司"、"他在哪些标的上变了观点"、"过去一年的评级变化"、"哪些是 top pick"、"他看错了哪些" → **模式 B**
 - 用户说 "写研报"、"做一份公司 PPT"、"做 slides"、"公司深度"、"分析一下 XX 公司做份 deck" → **模式 C**
+- 用户说 "单篇转述"、"领导不想读英文"、"中文总结这份研报" → **模式 D**
+- 用户说 "会议纪要"、"人工纪要"、"整理逐字稿" → **模式 E**
+- 用户说 "帮我了解XX"、"小白解释"、"猹狸百科" → **模式 F**
+- 用户说 "patient flow"、"患者流/患者路径"、"按临床指南画流程"、"补渗透率" → **模式 G**
 - 用户同时有访谈需求 + 也想了解全覆盖背景 → **先 B 后 A**（先读完全部研报→输出全景文档→再基于全景文档生成访谈提纲）
 
 ---
@@ -1369,6 +1377,41 @@ A：[逐字稿原话，去填充词，不概括]
 □ 字体：楷体 12pt，显式设置含东亚字体回退
 □ 生成脚本在验证通过后删除
 ```
+
+---
+
+## 模式 G · Patient Flow
+
+Mode G按医生决策顺序工作：
+
+```text
+具体症状/异常检查就诊
+→ 筛查（仅在疾病确有筛查环节时）
+→ 指南支持的确诊
+→ 疾病特异分类
+→ 各分类一线治疗
+→ 疗效/复发/进展复评
+→ 一线不足后的二线
+→ 二线仍失败后的后线、手术/移植、试验或支持治疗
+```
+
+必须先完成纯临床flow，再寻找美国患者规模、分类占比、治疗覆盖率、换线率和特定药物渗透率。没有可核验数据时明确标注缺口，不拼接不同地区或不同分母。
+
+医学检索为必做项，使用`patient-flow-creator + paper-search-pro`，优先美国专业指南、NCI/FDA/SEER、PubMed与OpenAlex；临床试验仅在路径相关时查询ClinicalTrials.gov。
+
+默认交付：
+
+```text
+patient-flow-results/<disease>_<region>_<YYYYMMDD>/
+├── patient_flow.md
+├── patient_flow_preview.png
+├── patient_flow_editable.pptx  # 用户要求可编辑/矢量/PPTX时
+└── evidence/
+```
+
+默认直接生成16:9 PNG构图参考，不使用Mermaid。左侧放就诊、筛查/确诊和分类，右侧放治疗、复评与换线；红色虚线框仅承载有来源的规模和渗透率数据。详细规范见`references/mode-g-patient-flow.md`。
+
+完整闭环为：标准化请求 → 疾病原型路由 → 当前美国指南与PubMed/OpenAlex检索 → 逐框证据表 → 纯临床医生主流程 → 后置叠加渗透率 → 锁定MD → 直接生成PNG → 按需重建矢量PPTX → QA与独立文件夹归档。矢量PPTX必须由独立形状、可编辑文字与连接线组成，禁止嵌入整张PNG冒充可编辑版本。
 
 ---
 

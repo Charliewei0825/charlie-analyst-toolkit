@@ -1,0 +1,4 @@
+interface:
+  display_name: "Charlie Analyst Toolkit"
+  short_description: "Seven-mode research toolkit with medical patient flows"
+  default_prompt: "Use $charlie-analyst-toolkit in Mode G to route the disease archetype, search current US guidelines and medical literature, build a source-backed physician patient flow, add US penetration data only after the clinical pathway is complete, and deliver Markdown plus a 16:9 PNG. If I request editable or vector output, also create a fully editable PPTX from independent shapes, text, and arrows."

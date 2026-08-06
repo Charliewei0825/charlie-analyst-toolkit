@@ -1,8 +1,8 @@
 # Charlie · Analyst Toolkit
 
-分析师研究六模式工具包：访谈提纲 / 全覆盖观点汇总 / 研报 PPTX / 单篇深度转述 / 会议纪要 / 猹狸百科。
+分析师研究七模式工具包：访谈提纲 / 全覆盖观点汇总 / 研报 PPTX / 单篇深度转述 / 会议纪要 / 猹狸百科 / Patient Flow。
 
-## 六模式
+## 七模式
 
 | 模式 | 你需要什么 | 输出 |
 |------|-----------|------|
@@ -12,6 +12,7 @@
 | **D · 单篇深度转述** | 领导不想读英文，把一篇卖方研报转成结构化中文摘要 | 结构化中文 Markdown（8-10 板块：元信息、一句话总结、背景、科学底层、证据链、竞争格局、报告定位、数据卡片）+ 可选 PDF |
 | **E · 会议纪要** | 有一段访谈逐字稿（语音转文字，英文或中文），需要整理成标准格式的 Word 人工纪要 | 中文逐字稿 Markdown + Word 人工纪要（楷体 12pt，标题、Key Takeaway、Q&A 三部分）+ AI 纪要对标分析（如提供 AI 纪要） |
 | **F · 猹狸百科** | 刚入行的医药 intern 需要快速学习公司/赛道/术语/估值/财报基础 | HTML 学习报告（Inter 字体、浅米底、slate navy accent）+ 可选 Markdown |
+| **G · Patient Flow** | 从美国临床指南建立疾病特异的医生决策路径，并在主流程后叠加可核验的患者规模/治疗渗透率 | 独立任务文件夹：Patient Flow Markdown + 16:9 PNG + evidence/；按需增加真正可编辑的矢量PPTX |
 
 ## 快速开始
 
@@ -70,14 +71,20 @@ cp template-summary.md my-coverage-summary.md
 # 模式 E：会议纪要
 # 在 Claude Code 中输入：
 # "帮我弄一份人工纪要，逐字稿在这里 [逐字稿路径]，参考纪要格式 [参考纪要路径]"
+
+# 模式 G：Patient Flow
+# 在 Codex 中输入：
+# "按美国临床指南做 XX 病的 patient flow，先完成医生决策路径，再补美国渗透率"
+# "用 Mode G 做 XX 病 patient flow，并给我可编辑的矢量PPTX"
 ```
 
 ## 包里有什么
 
 | 文件 | 用途 |
 |------|------|
-| `SOP.md` | **完整参考手册**：五模式全部细节、示例、故障排查 |
-| `SKILL.md` | **操作摘要**：五模式核心流程、格式骨架、核对清单（Claude Code skill 入口） |
+| `SOP.md` | **完整参考手册**：七模式全部细节、示例、故障排查 |
+| `SKILL.md` | **操作摘要**：七模式核心流程、格式骨架、核对清单（Codex skill 入口） |
+| `references/mode-g-patient-flow.md` | Mode G 医生决策、医学检索、渗透率与直接生图规范 |
 | `template.md` | 模式 A 骨架空模版（访谈提纲） |
 | `template-summary.md` | 模式 B 骨架空模版（全覆盖观点汇总） |
 | `style.css` | PDF 渲染样式（深蓝配色、中文字体） |

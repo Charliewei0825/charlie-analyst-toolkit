@@ -1,11 +1,11 @@
 ---
 name: charlie-analyst-toolkit
-description: "Six-mode analyst research toolkit with academic literature search. Mode A (interview briefing): generate handheld question lists. Mode B (coverage summary): synthesize a single analyst's multi-report coverage history. Mode C (research PPTX): build structured equity research slide decks. Mode D (single-report deep briefing): translate English sell-side PDFs into Chinese executive summaries. Mode E (meeting minutes): transform raw interview transcripts into clean Chinese meeting minutes in Word format. Mode F (Charlie Encyclopedia): generate easy-to-read HTML learning reports for pharma/biotech interns covering companies, sectors, terminology, valuation, and financial statements. All modes optionally leverage paper-search-pro (OpenAlex/PubMed/Semantic Scholar) for precision academic literature retrieval. Use when the user needs interview prep, coverage synthesis, a research PPTX, a single-report Chinese briefing, meeting minutes, learning materials, or terminology explanations — mentions '访谈提纲', '观点汇总', '全覆盖', 'SOP', '写研报', '做PPT', 'slides', '单篇转述', '翻译', '中文总结', '领导不想读', '会议纪要', '人工纪要', '逐字稿', '查论文', '猹狸百科', '帮我了解', '小白', '估值怎么看', or references this skill by name."
+description: "Seven-mode analyst research toolkit with academic literature search. Mode A: interview briefing. Mode B: coverage summary. Mode C: research PPTX. Mode D: single-report deep briefing. Mode E: meeting minutes. Mode F: Charlie Encyclopedia. Mode G: physician-decision patient flow research, producing a source-backed Markdown framework and a directly generated 16:9 flowchart reference image, with US guideline and medical-literature search plus optional market-penetration overlays. Use when the user needs interview prep, coverage synthesis, research slides, report translation, meeting minutes, learning materials, terminology explanations, or disease patient flow — mentions '访谈提纲', '观点汇总', '全覆盖', 'SOP', '做PPT', '单篇转述', '会议纪要', '猹狸百科', 'patient flow', '患者流', '患者路径', '临床指南', '渗透率', '查医疗文献', or references this skill by name."
 ---
 
-# Charlie · 分析师工具包（六模式）
+# Charlie · 分析师工具包（七模式）
 
-> 启动时先确认用户要模式 A / B / C / D / E / F。完整参考手册见 `SOP.md`。
+> 启动时先确认用户要模式 A / B / C / D / E / F / G。完整参考手册见 `SOP.md`。
 
 ## 模式选择
 
@@ -17,6 +17,7 @@ description: "Six-mode analyst research toolkit with academic literature search.
 | **D · 单篇深度转述** | 单篇英文卖方研报 PDF | 结构化中文 Markdown + 可选 PDF |
 | **E · 会议纪要** | 逐字稿 docx + 参考纪要 docx + 可选 AI 纪要 | 中文逐字稿 md + Word 人工纪要 + AI 对照分析 |
 | **F · 猹狸百科** | 公司名 / 赛道名 / 术语 / 估值问题 | 易读 HTML 学习报告 + 可选 MD |
+| **G · Patient Flow** | 病种 + 地区（默认美国）+ 可选药物/参考 Sample | 一个任务文件夹：Patient Flow MD + 16:9 PNG + 证据底稿；按需增加可编辑矢量PPTX |
 
 - 用户说 "准备访谈问题"、"手持问题清单" → **模式 A**
 - 用户说 "总结他的全覆盖观点"、"哪些 top pick"、"观点怎么变的" → **模式 B**
@@ -24,15 +25,16 @@ description: "Six-mode analyst research toolkit with academic literature search.
 - 用户说 "领导不想读英文"、"给老板讲一遍"、"中文总结这篇"、"翻译一下"、"单篇转述"、"帮我读这份研报" → **模式 D**
 - 用户说 "做纪要"、"整理纪要"、"人工纪要"、"会议记录"、"把逐字稿整理成纪要"、"弄一份纪要" → **模式 E**
 - 用户说 "帮我了解XX公司"、"XX是什么"、"这个赛道怎么样"、"估值怎么看"、"看不懂财报"、"什么是靶点/适应症/Ph2" → **模式 F**
+- 用户说 "做XX patient flow"、"患者流/患者路径"、"按美国临床指南画流程"、"把渗透率放进患者路径" → **模式 G**
 - 同时需要访谈 + 背景 → **先 B 后 A**（读完研报→出全景文档→基于全景写提纲）
 
 ---
 
-## 通用基础设施（六模式共享）
+## 通用基础设施（七模式共享）
 
 ### ⚠️ 跨平台说明
 
-本 skill 在 macOS 上开发，设计为跨平台可用。所有命令示例以 macOS 写法给出，Claude 会在执行时根据当前操作系统自动适配。
+本 skill 在 macOS 上开发，设计为跨平台可用。所有命令示例以 macOS 写法给出，Codex 会在执行时根据当前操作系统自动适配。
 
 **用户需要自行安装的 CLI 工具**（仅 PDF 相关功能需要，其他模式不依赖）：
 
@@ -44,8 +46,8 @@ description: "Six-mode analyst research toolkit with academic literature search.
 
 **不需要安装的工具**：
 - Chrome/Chromium（系统通常自带或有替代方案）
-- `open` / `start` / `xdg-open`（Claude 自动适配）
-- 联网搜索（Claude Code 需配 Tavily MCP key 于 `~/.claude.json` user scope；Codex 自带 web_search，无需额外配置）
+- `open` / `start` / `xdg-open`（Codex 自动适配）
+- 联网搜索（Codex 需配 Tavily MCP key 于 `~/.Codex.json` user scope；Codex 自带 web_search，无需额外配置）
 
 以下命令标注了各平台替代方案：
 
@@ -57,7 +59,7 @@ description: "Six-mode analyst research toolkit with academic literature search.
 | Chrome 路径 | `/Applications/Google Chrome...` | `C:\Program Files\Google\Chrome\Application\chrome.exe` | `google-chrome` 或 `chromium-browser` |
 | Python | 系统自带或 brew | `python3`（需手动安装） | 系统自带或 apt |
 
-**原则**：所有命令示例以 macOS 写法给出，执行时 Claude 会根据当前操作系统自动适配。用户无需手动修改。
+**原则**：所有命令示例以 macOS 写法给出，执行时 Codex 会根据当前操作系统自动适配。用户无需手动修改。
 
 ### PDF 批量提取
 
@@ -403,7 +405,7 @@ for f in [研报目录]/*.pdf; do
   pdftotext -l 30 "$f" - 2>/dev/null
 done
 
-# Windows: Claude 会用 Python pymupdf 或自动适配
+# Windows: Codex 会用 Python pymupdf 或自动适配
 ```
 
 同时读取公司 presentation、transcript、expert interview 等材料。
@@ -568,7 +570,7 @@ done
 ```bash
 # macOS / Linux
 pdftotext "[报告路径]" /tmp/report.txt
-# Windows: Claude 自动适配，通常用 Python pymupdf 或 pdftotext（需装 poppler）
+# Windows: Codex 自动适配，通常用 Python pymupdf 或 pdftotext（需装 poppler）
 ```
 
 检查行数和文件大小确保提取完整。扫描版 PDF 需 OCR。
@@ -1450,6 +1452,85 @@ Mode F 不限定输出格式（HTML/MD 都可），但限定以下固定信息�
 | 不联网直接凭记忆写 | 必须联网查当前股价/市值/最新财务数据 |
 | 药企报告不解释药物机制 | 必须从靶点→受体→器官效果→适应症串联。小白不知道 GLP-1 为什么能同时治糖尿病和减肥 |
 | 只写优点不写风险 | 必须列风险，每个风险有一句"为什么可怕" |
+
+---
+
+## 模式 G · Patient Flow
+
+> **角色定位**：站在临床医生的决策视角，把病种从症状就诊、筛查/确诊、指南分类、分层治疗、疗效复评、换线/复发到退出治疗画成可用于投研构图的患者路径，并在主流程完成后叠加美国患者规模与治疗渗透率。
+>
+> **默认输出**：一个独立任务文件夹，顶层保留 `patient_flow.md` 与 `patient_flow_preview.png`；证据表、文献、指南/PDF和检索日志放入 `evidence/`。用户要求可编辑、矢量、PPT或PPTX时，另交付由独立形状、文字和箭头组成的 `patient_flow_editable.pptx`。
+
+### G.1 核心顺序
+
+严格按以下顺序工作，不得先搜市场数字再拼流程：
+
+0. 先识别疾病原型，选定该病专属的诊断轴、分类轴、治疗轴和复评轴；
+1. 患者因哪些具体症状、体征或异常检查就诊；
+2. 是否需要人群筛查或初筛；
+3. 医生如何确诊，包含检查、阈值和关键鉴别；
+4. 权威指南如何对该病分类。必须使用疾病自身的亚型、严重度、活动度、风险或器官受累标准，禁止把所有病套成轻/中/重；
+5. 每个分类的一线治疗；
+6. 用该病指南认可的复评维度判断是否有效；可为症状/体征、量表、实验室、病理、影像、微生物学或分子残留，只有血液肿瘤等适用病种才使用MRD；
+7. 一线不足、失效、复发或进展后如何进入二线；
+8. 二线仍失败后如何进入后线、手术/移植、临床试验、支持治疗或长期随访；
+9. 主流程锁定后，才叠加美国患者规模、分层占比、治疗覆盖率、各线使用率和升级率。
+
+任务开始时先把用户请求标准化为：疾病/亚型、地区、年龄人群、证据截止日、是否包含特定药物、是否需要渗透率和是否需要可编辑PPTX。合理默认是美国成人、最新可核验公开证据、通用疾病flow、MD+PNG；会实质改变路径的缺口才追问。
+
+使用`scripts/init_patient_flow_bundle.py`创建标准任务目录；不得把单次任务的检索输出写入skill目录。
+
+### G.2 必做医学检索
+
+Mode G 必须调用 `patient-flow-creator` 与 `paper-search-pro`，医学文献检索不可跳过：
+
+- 美国优先：专业学会指南、NCCN公开可核验材料、ASH/AAD/ACR/AAAAI等相关学会、NCI、CDC、FDA及SEER；
+- 国际补充：ELN、EULAR、ERS、KDIGO等被美国实践广泛采用的共识；
+- PubMed与OpenAlex检索疾病分类、诊断标准、治疗算法、复评指标、真实世界治疗路径和流行病学；
+- ClinicalTrials.gov仅在临床试验确实属于路径的一环时查询；
+- NCCN完整专业版若需登录，必须写明未覆盖的脚注/药物限制，不得用二手摘要冒充完整NCCN推荐。
+
+### G.3 图形规则
+
+- 默认**不使用Mermaid**。直接生成16:9横版PNG作为构图参考；
+- 左侧35%–40%放就诊、筛查/确诊与分类；右侧60%–65%放各分类治疗、复评、换线与最终转归；
+- 顶部保留标题带；深蓝表示诊断/主路径，浅蓝或浅绿表示治疗，橙/红表示特殊急症或高风险，红色虚线框表示数据；
+- 一个框只放一个临床状态或医生决策；箭头单向；同级分支对齐；禁止交叉线和回流线堆叠；
+- 先完成无渗透率的医生流程，再放数据框。渗透率框不能改变临床逻辑；
+- PNG只是构图参考，`patient_flow.md`中的逐框文字与来源才是事实底稿。图像中文字若有生成误差，以MD为准；
+- 只有用户明确要求可编辑PPTX时，才另外调用PPTX skill制作矢量版本。
+- 矢量PPTX必须根据MD逐框重建；每个节点、标题、数据框和连接线都是独立对象，所有文字可编辑。禁止把PNG整张嵌入、设为背景或压平成单图。生成后检查16:9页面、对象边界、文字溢出、箭头关系和与MD的一致性，并在可用时渲染预览复核。
+
+### G.4 渗透率规则
+
+- 默认寻找美国数据；全球、中国或其他国家只能作为补充并明确标注；
+- 优先级：官方登记/claims/EHR/大型真实世界研究 > 医生调查 > 公司披露 > 推演；
+- 每个数字必须写清地区、分母、时间窗和来源；
+- 依次寻找：患者规模 → 确诊率 → 指南分类占比 → 一线治疗使用率 → 二线/系统治疗升级率 → 特定药物渗透率；
+- 没有数据就写“未找到可核验的美国数据”，不得用其他国家数据或不同分母拼成假漏斗；
+- 如用户要求市场规模推算，可在MD中单独计算并标为“合理推演”，不得画成已观测渗透率。
+
+### G.5 详细规范
+
+执行Mode G时，必须完整阅读并遵守：
+
+- `references/mode-g-patient-flow.md`
+- `/Users/charliewei/.agents/skills/patient-flow-creator/SKILL.md`
+- `/Users/charliewei/paper-search-pro/SKILL.md`
+
+### G.6 完成检查
+
+```
+□ 医生决策主干先于渗透率完成
+□ 症状、筛查/确诊、疾病特异分类、一线、复评、二线/后线均有体现
+□ 每个治疗节点可回溯到指南原文或正式证据
+□ 每个数字有地区、分母、时间窗和来源
+□ 不同病种没有共用错误的分类模板
+□ patient_flow.md 含逐框文字、来源和数据限制
+□ patient_flow_preview.png 为16:9构图参考，默认不是Mermaid截图
+□ 如用户要求矢量/PPTX，patient_flow_editable.pptx 为真正可编辑对象且不是嵌入PNG
+□ 单次任务保存于独立文件夹
+```
 
 ---
 
