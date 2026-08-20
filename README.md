@@ -1,8 +1,8 @@
 # Charlie · Analyst Toolkit
 
-分析师研究七模式工具包：访谈提纲 / 全覆盖观点汇总 / 研报 PPTX / 单篇深度转述 / 会议纪要 / 猹狸百科 / Patient Flow。
+分析师研究八模式工具包：访谈提纲 / 全覆盖观点汇总 / 研报 PPTX / 单篇深度转述 / 会议纪要 / 猹狸百科 / Patient Flow / 券商生物医药DCF模型对比。
 
-## 七模式
+## 八模式
 
 | 模式 | 你需要什么 | 输出 |
 |------|-----------|------|
@@ -13,6 +13,7 @@
 | **E · 会议纪要** | 有一段访谈逐字稿（语音转文字，英文或中文），需要整理成标准格式的 Word 人工纪要 | 中文逐字稿 Markdown + Word 人工纪要（楷体 12pt，标题、Key Takeaway、Q&A 三部分）+ AI 纪要对标分析（如提供 AI 纪要） |
 | **F · 猹狸百科** | 刚入行的医药 intern 需要快速学习公司/赛道/术语/估值/财报基础 | HTML 学习报告（Inter 字体、浅米底、slate navy accent）+ 可选 Markdown |
 | **G · Patient Flow** | 从美国临床指南建立疾病特异的医生决策路径，并在主流程后叠加可核验的患者规模/治疗渗透率 | 独立任务文件夹：Patient Flow Markdown + 16:9 PNG + evidence/；按需增加真正可编辑的矢量PPTX |
+| **H · 券商生物医药DCF模型对比** | 比较两家或多家券商对同一家创新药公司的Excel模型 | 三表XLSX：分子对比、适应症明细、估值拆分；含PoS、Peak Sales、Royalty、预测边界、DCF链接和原表定位 |
 
 ## 快速开始
 
@@ -76,17 +77,24 @@ cp template-summary.md my-coverage-summary.md
 # 在 Codex 中输入：
 # "按美国临床指南做 XX 病的 patient flow，先完成医生决策路径，再补美国渗透率"
 # "用 Mode G 做 XX 病 patient flow，并给我可编辑的矢量PPTX"
+
+# 模式 H：券商生物医药DCF模型对比
+# 在 Codex 中输入：
+# "用 Mode H 对比这两份券商Excel对同一家药企的成熟/在研资产、PoS、Peak Sales、Royalty和DCF，并标出原表位置"
 ```
 
 Mode G的疾病原型路由、医生主流程、渗透率规则、MD/PNG/PPTX格式与QA已经完整包含在本仓库中。`patient-flow-creator`和`paper-search-pro`属于可选增强skill；未安装时仍可按仓库内SOP运行。各设备的PubMed/OpenAlex等API配置应保存在本机安全配置中，禁止提交到Git。
+
+Mode H只使用用户指定的券商模型，沿最终目标价公式反向验证资产是否真正进入当前DCF。PoS、Royalty和经济权益分开处理；Peak modeled revenue固定解释为最高单年确认收入，而不是累计销售收入。
 
 ## 包里有什么
 
 | 文件 | 用途 |
 |------|------|
-| `SOP.md` | **完整参考手册**：七模式全部细节、示例、故障排查 |
-| `SKILL.md` | **操作摘要**：七模式核心流程、格式骨架、核对清单（Codex skill 入口） |
+| `SOP.md` | **完整参考手册**：八模式全部细节、示例、故障排查 |
+| `SKILL.md` | **操作摘要**：八模式核心流程、格式骨架、核对清单（Codex skill 入口） |
 | `references/mode-g-patient-flow.md` | Mode G 医生决策、医学检索、渗透率与直接生图规范 |
+| `references/mode-h-broker-dcf-comparison.md` | Mode H 券商模型公式追踪、资产/适应症口径、三表输出与QA规范 |
 | `template.md` | 模式 A 骨架空模版（访谈提纲） |
 | `template-summary.md` | 模式 B 骨架空模版（全覆盖观点汇总） |
 | `style.css` | PDF 渲染样式（深蓝配色、中文字体） |
