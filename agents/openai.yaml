@@ -1,4 +1,4 @@
 interface:
   display_name: "Charlie Analyst Toolkit"
   short_description: "Eight-mode toolkit for patient flows and broker DCF models"
-  default_prompt: "Use $charlie-analyst-toolkit in the mode matching my request, including Mode G for patient flows or Mode H for an auditable molecule- and indication-level comparison of broker biotech/pharma Excel models."
+  default_prompt: "Use $charlie-analyst-toolkit in the mode matching my request, including Mode G for patient flows or Mode H (DCF总结) for an auditable molecule- and indication-level comparison of broker biotech/pharma Excel models."

@@ -18,7 +18,7 @@ description: "Eight-mode analyst research toolkit. Modes A-F cover interview bri
 | **E · 会议纪要** | 原录音 / 逐字稿 / AI 速记任意组合；参考纪要可选 | 默认一个新建的 Word 会议纪要 |
 | **F · 猹狸百科** | 公司名 / 赛道名 / 术语 / 估值问题 | 易读 HTML 学习报告 + 可选 MD |
 | **G · Patient Flow** | 病种 + 地区（默认美国）+ 可选药物/参考 Sample | 一个任务文件夹：Patient Flow MD + 16:9 PNG + 证据底稿；按需增加可编辑矢量PPTX |
-| **H · 券商生物医药DCF模型对比** | 两份或多份券商Excel模型 + 可选参考成品 | 分子对比 + 适应症明细 + 估值拆分的可审计XLSX |
+| **H · DCF总结** | 两份或多份券商Excel模型 + 可选参考成品 | 分子对比 + 适应症明细 + 估值拆分的可审计XLSX |
 
 - 用户说 "准备访谈问题"、"手持问题清单" → **模式 A**
 - 用户说 "总结他的全覆盖观点"、"哪些 top pick"、"观点怎么变的" → **模式 B**
@@ -1010,7 +1010,7 @@ Mode G 必须执行医学文献检索，不可跳过。若当前skill catalog中
 
 ---
 
-## 模式 H · 券商生物医药 DCF 模型对比
+## 模式 H · DCF总结
 
 > **角色定位**：只基于用户指定的券商Excel模型，沿最终目标价公式反向追踪成熟资产、在研资产、适应症、区域、PoS、Peak Sales、Royalty/经济权益、销售预测边界和公司DCF，生成可审计的横向对比工作簿。
 >
@@ -1018,7 +1018,7 @@ Mode G 必须执行医学文献检索，不可跳过。若当前skill catalog中
 
 ### H.1 必读规范
 
-执行Mode H前，必须完整阅读并遵守 [Mode H 券商生物医药DCF模型对比SOP](references/mode-h-broker-dcf-comparison.md)。处理`.xlsx`时同时使用当前可用的Spreadsheet skill及其指定工具。
+执行Mode H前，必须完整阅读并遵守 [Mode H DCF总结SOP](references/mode-h-broker-dcf-comparison.md)。处理`.xlsx`时同时使用当前可用的Spreadsheet skill及其指定工具。
 
 ### H.2 不可妥协的口径
 

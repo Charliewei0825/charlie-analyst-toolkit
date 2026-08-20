@@ -18,7 +18,7 @@ description: "Eight-mode analyst research toolkit. Mode G builds source-backed p
 | **E · 会议纪要** | 逐字稿 + 参考纪要 | 按时间顺序的人工纪要 | 中文逐字稿 MD + Word |
 | **F · 猹狸百科** | 公司/赛道/术语/估值问题 | 面向医药intern的学习材料 | HTML + 可选 MD |
 | **G · Patient Flow** | 病种 + 地区（默认美国）+ 可选药物/Sample | 医生决策主干、指南分类、治疗换线与渗透率构图 | 独立文件夹：MD + 16:9 PNG + evidence/ |
-| **H · 券商生物医药DCF模型对比** | 两份或多份券商Excel模型 + 可选参考成品 | 还原逐资产/适应症假设与有效估值链 | 三表XLSX：分子对比 + 适应症明细 + 估值拆分 |
+| **H · DCF总结** | 两份或多份券商Excel模型 + 可选参考成品 | 还原逐资产/适应症假设与有效估值链 | 三表XLSX：分子对比 + 适应症明细 + 估值拆分 |
 
 ### 怎么判断用哪个
 
@@ -1216,7 +1216,7 @@ patient-flow-results/<disease>_<region>_<YYYYMMDD>/
 
 ---
 
-## 模式 H · 券商生物医药 DCF 模型对比
+## 模式 H · DCF总结
 
 Mode H从最终目标价向上追踪，而不是看到某张资产预测表就默认已经进入估值：
 
